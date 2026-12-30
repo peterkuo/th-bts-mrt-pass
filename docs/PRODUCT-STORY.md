@@ -1,33 +1,9 @@
-# th-bts-mrt-pass 產品原創理念與公關交接
+# Product Story (`th-bts-mrt-pass`)
 
-本檔會公開。只寫已核准公開的內容，不填私人紀錄、內部路徑或未核准引言。不確定時留白，不得編造。
+## Positioning
+A fast, 100% offline-capable Bangkok BTS Green Line commuter pass calculator comparing Pay-As-You-Go single fares (17–47 THB) against Rabbit Card Xtreme Savings 15-, 25-, and 35-trip 30-day packages (Adult & Student), paired with verified 2025–2026 BMA extension and MRT/Red Line policy context.
 
-## 一、產品定位
-
-## 二、創作者原話
-
-<!-- 僅限已准公開逐字引用者，保留原文、日期、公開來源及確認狀態。只准改寫的內容放入下節。 -->
-
-## 三、開發動機
-
-## 四、獨特設計
-
-<!-- 區分使用情境和已實作能力，附版本、可重現步驟與公開證據。 -->
-
-## 五、刻意取捨
-
-## 六、公關應強調
-
-## 七、公關不得誤述
-
-<!-- 適用範圍、前提、限制、資料處理和必要的官方依據。 -->
-
-## 八、特色示範建議
-
-## 九、待確認構想
-
-<!-- 只記可公開討論的構想，不能當成已提供功能。 -->
-
-## 十、修訂紀錄
-
-<!-- 日期、變更原因、被取代的公開決定。 -->
+## Evidence
+- Official BTS Xtreme Savings 30-day pricing (`bts.co.th`, `rabbitrewards.co.th`).
+- Official BMA Green Line extension distance-based fare revision effective `2025-11-01`.
+- Verified 2025–2026 MRT Purple / SRT Red 40 THB/day EMV cap (`2025-12-01`) and MRT Blue Line 17–44 THB CPI revision (`2026-07-03`).

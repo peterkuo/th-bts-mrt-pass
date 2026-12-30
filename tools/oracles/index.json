@@ -1,0 +1,859 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "th-bts-mrt-pass",
+  "cases": [
+    {
+      "id": "TH-BTS-01-DEFAULT-FULLTIME-4WD-35TRIP-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-bts-2026",
+      "sourceRefs": [
+        "BTS-XtremeSavings-2026-04-01-Adult-570-900-1190THB"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "singleFareThb": "47",
+        "weekdayDays": "4",
+        "weekendDays": "0",
+        "extraTripsPer30d": "2"
+      },
+      "expected": {
+        "pkg15FareThb": "570",
+        "pkg25FareThb": "900",
+        "pkg35FareThb": "1190",
+        "weeklyCommuteDays": "4",
+        "commuteTripsPer30d": "34",
+        "totalTripsPer30d": "36",
+        "excess15Trips": "21",
+        "excess25Trips": "11",
+        "excess35Trips": "1",
+        "paygTotalThb": "1692",
+        "pkg15TotalThb": "1557",
+        "pkg25TotalThb": "1417",
+        "pkg35TotalThb": "1237",
+        "cheapestOptionCode": "3",
+        "bestCostThb": "1237",
+        "secondBestCostThb": "1417",
+        "savingsVsNextBestThb": "180",
+        "savingsVsPaygThb": "455",
+        "effectiveCostPerTripThb": "34",
+        "annualEstimateThb": "14844",
+        "breakEven15Trips": "13",
+        "breakEven35Trips": "26"
+      },
+      "derivation": [
+        "Adult 4 wd/wk + 2 extra: round_half_up(8 * 30 / 7) + 2 = 34 + 2 = 36 trips/30d.",
+        "PAYG: 36 * 47 = 1,692 THB; 15-Trip: 570 + 21*47 = 1,557; 25-Trip: 900 + 11*47 = 1,417; 35-Trip: 1,190 + 1*47 = 1,237.",
+        "35-Trip wins at 1,237 THB (saves 180 THB vs 25-Trip, 455 THB vs PAYG; ~34 THB/trip)."
+      ]
+    },
+    {
+      "id": "TH-BTS-02-SHORTHOP-28THB-PAYG-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-bts-2026",
+      "sourceRefs": [
+        "BTS-Core-3Stations-28THB-PAYG-Wins-Unreachable-BreakEven"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "singleFareThb": "28",
+        "weekdayDays": "3",
+        "weekendDays": "0",
+        "extraTripsPer30d": "0"
+      },
+      "expected": {
+        "weeklyCommuteDays": "3",
+        "commuteTripsPer30d": "26",
+        "totalTripsPer30d": "26",
+        "paygTotalThb": "728",
+        "pkg15TotalThb": "878",
+        "pkg25TotalThb": "928",
+        "pkg35TotalThb": "1190",
+        "cheapestOptionCode": "0",
+        "bestCostThb": "728",
+        "secondBestCostThb": "878",
+        "savingsVsNextBestThb": "150",
+        "savingsVsPaygThb": "0",
+        "effectiveCostPerTripThb": "28",
+        "annualEstimateThb": "8736",
+        "breakEven15Trips": "-1",
+        "breakEven35Trips": "-1"
+      },
+      "derivation": [
+        "Short hop 28 THB/trip is below all Adult Long-Journey package rates (38/36/34 THB).",
+        "ceil(570/28) = 21 > 15 and ceil(1190/28) = 43 > 35 -> both break-evens return -1 (unreachable).",
+        "26 trips * 28 = 728 THB beats 15-Trip (878 THB) by 150 THB."
+      ]
+    },
+    {
+      "id": "TH-BTS-03-PARTTIME-2WD-15TRIP-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-bts-2026",
+      "sourceRefs": [
+        "BTS-XtremeSavings-2026-04-01-Adult-15Trip-Wins"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "singleFareThb": "47",
+        "weekdayDays": "2",
+        "weekendDays": "0",
+        "extraTripsPer30d": "0"
+      },
+      "expected": {
+        "weeklyCommuteDays": "2",
+        "commuteTripsPer30d": "17",
+        "totalTripsPer30d": "17",
+        "excess15Trips": "2",
+        "paygTotalThb": "799",
+        "pkg15TotalThb": "664",
+        "pkg25TotalThb": "900",
+        "pkg35TotalThb": "1190",
+        "cheapestOptionCode": "1",
+        "bestCostThb": "664",
+        "secondBestCostThb": "799",
+        "savingsVsNextBestThb": "135",
+        "savingsVsPaygThb": "135",
+        "effectiveCostPerTripThb": "39",
+        "annualEstimateThb": "7968"
+      },
+      "derivation": [
+        "2 wd/wk = round_half_up(4 * 30 / 7) = 17 trips/30d.",
+        "15-Trip (570 + 2*47 = 664 THB) beats PAYG (799 THB) by 135 THB and 25-Trip (900 THB)."
+      ]
+    },
+    {
+      "id": "TH-BTS-04-HYBRID-3WD-25TRIP-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-bts-2026",
+      "sourceRefs": [
+        "BTS-XtremeSavings-2026-04-01-Adult-25Trip-Wins"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "singleFareThb": "47",
+        "weekdayDays": "3",
+        "weekendDays": "0",
+        "extraTripsPer30d": "0"
+      },
+      "expected": {
+        "weeklyCommuteDays": "3",
+        "commuteTripsPer30d": "26",
+        "totalTripsPer30d": "26",
+        "excess25Trips": "1",
+        "paygTotalThb": "1222",
+        "pkg15TotalThb": "1087",
+        "pkg25TotalThb": "947",
+        "pkg35TotalThb": "1190",
+        "cheapestOptionCode": "2",
+        "bestCostThb": "947",
+        "secondBestCostThb": "1087",
+        "savingsVsNextBestThb": "140",
+        "savingsVsPaygThb": "275",
+        "effectiveCostPerTripThb": "36",
+        "annualEstimateThb": "11364"
+      },
+      "derivation": [
+        "3 wd/wk = round_half_up(6 * 30 / 7) = 26 trips/30d.",
+        "25-Trip (900 + 1*47 = 947 THB) beats 15-Trip (1,087 THB) by 140 THB and PAYG (1,222 THB) by 275 THB."
+      ]
+    },
+    {
+      "id": "TH-BTS-05-STUDENT-FULLTIME-5WD-35TRIP-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-bts-2026",
+      "sourceRefs": [
+        "BTS-XtremeSavings-2026-04-01-Student-465-725-945THB"
+      ],
+      "input": {
+        "fareTier": "student",
+        "singleFareThb": "43",
+        "weekdayDays": "5",
+        "weekendDays": "0",
+        "extraTripsPer30d": "0"
+      },
+      "expected": {
+        "pkg15FareThb": "465",
+        "pkg25FareThb": "725",
+        "pkg35FareThb": "945",
+        "commuteTripsPer30d": "43",
+        "totalTripsPer30d": "43",
+        "excess35Trips": "8",
+        "paygTotalThb": "1849",
+        "pkg15TotalThb": "1669",
+        "pkg25TotalThb": "1499",
+        "pkg35TotalThb": "1289",
+        "cheapestOptionCode": "3",
+        "bestCostThb": "1289",
+        "secondBestCostThb": "1499",
+        "savingsVsNextBestThb": "210",
+        "savingsVsPaygThb": "560",
+        "effectiveCostPerTripThb": "30",
+        "breakEven15Trips": "11",
+        "breakEven35Trips": "22"
+      },
+      "derivation": [
+        "Student 5 wd/wk = round_half_up(10 * 30 / 7) = 43 trips/30d at 43 THB single.",
+        "35-Trip (945 + 8*43 = 1,289 THB) beats 25-Trip (1,499 THB) by 210 THB and PAYG (1,849 THB) by 560 THB."
+      ]
+    },
+    {
+      "id": "TH-BTS-06-STUDENT-28THB-35TRIP-BEATS-PAYG",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-bts-2026",
+      "sourceRefs": [
+        "BTS-XtremeSavings-2026-04-01-Student-27THBPerTrip-Beats-28THB"
+      ],
+      "input": {
+        "fareTier": "student",
+        "singleFareThb": "28",
+        "weekdayDays": "4",
+        "weekendDays": "0",
+        "extraTripsPer30d": "1"
+      },
+      "expected": {
+        "totalTripsPer30d": "35",
+        "paygTotalThb": "980",
+        "pkg15TotalThb": "1025",
+        "pkg25TotalThb": "1005",
+        "pkg35TotalThb": "945",
+        "cheapestOptionCode": "3",
+        "bestCostThb": "945",
+        "secondBestCostThb": "980",
+        "savingsVsNextBestThb": "35",
+        "savingsVsPaygThb": "35",
+        "effectiveCostPerTripThb": "27",
+        "breakEven15Trips": "-1",
+        "breakEven35Trips": "34"
+      },
+      "derivation": [
+        "Student 35-Trip is 27 THB/trip (break-even 34 trips <= 35), beating 28 THB PAYG (980 THB) by 35 THB.",
+        "Student 15-Trip is 31 THB/trip (ceil(465/28) = 17 > 15) -> breakEven15Trips = -1 (unreachable)."
+      ]
+    },
+    {
+      "id": "TH-BTS-07-ADULT-12TRIPS-47THB-PAYG-BELOW-CLIFF",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-bts-2026",
+      "sourceRefs": [
+        "BTS-BreakEven-2026-04-01-Adult-47THB-12Trips"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "singleFareThb": "47",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "12"
+      },
+      "expected": {
+        "totalTripsPer30d": "12",
+        "paygTotalThb": "564",
+        "pkg15TotalThb": "570",
+        "cheapestOptionCode": "0",
+        "bestCostThb": "564",
+        "secondBestCostThb": "570",
+        "savingsVsNextBestThb": "6"
+      },
+      "derivation": [
+        "12 * 47 = 564 THB < 570 THB (2026-04-01 Adult 15-Trip) -> PAYG wins by 6 THB."
+      ]
+    },
+    {
+      "id": "TH-BTS-08-ADULT-13TRIPS-47THB-15TRIP-AT-CLIFF",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-bts-2026",
+      "sourceRefs": [
+        "BTS-BreakEven-2026-04-01-Adult-47THB-13Trips"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "singleFareThb": "47",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "13"
+      },
+      "expected": {
+        "totalTripsPer30d": "13",
+        "paygTotalThb": "611",
+        "pkg15TotalThb": "570",
+        "cheapestOptionCode": "1",
+        "bestCostThb": "570",
+        "secondBestCostThb": "611",
+        "savingsVsNextBestThb": "41"
+      },
+      "derivation": [
+        "13 * 47 = 611 THB > 570 THB (15-Trip) -> 15-Trip wins by 41 THB."
+      ]
+    },
+    {
+      "id": "TH-BTS-09-ADULT-22TRIPS-47THB-15TRIP-BEFORE-25CLIFF",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-bts-2026",
+      "sourceRefs": [
+        "BTS-BreakEven-2026-04-01-Adult-47THB-22Trips"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "singleFareThb": "47",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "22"
+      },
+      "expected": {
+        "totalTripsPer30d": "22",
+        "pkg15TotalThb": "899",
+        "pkg25TotalThb": "900",
+        "cheapestOptionCode": "1",
+        "bestCostThb": "899",
+        "secondBestCostThb": "900",
+        "savingsVsNextBestThb": "1"
+      },
+      "derivation": [
+        "22 trips: 15-Trip + 7*47 = 899 THB < 900 THB (25-Trip) -> 15-Trip wins by 1 THB."
+      ]
+    },
+    {
+      "id": "TH-BTS-10-ADULT-23TRIPS-47THB-25TRIP-AT-CLIFF",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-bts-2026",
+      "sourceRefs": [
+        "BTS-BreakEven-2026-04-01-Adult-47THB-23Trips"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "singleFareThb": "47",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "23"
+      },
+      "expected": {
+        "totalTripsPer30d": "23",
+        "pkg15TotalThb": "946",
+        "pkg25TotalThb": "900",
+        "cheapestOptionCode": "2",
+        "bestCostThb": "900",
+        "secondBestCostThb": "946",
+        "savingsVsNextBestThb": "46"
+      },
+      "derivation": [
+        "23 trips: 15-Trip + 8*47 = 946 THB > 900 THB (25-Trip) -> 25-Trip wins by 46 THB."
+      ]
+    },
+    {
+      "id": "TH-BTS-11-ADULT-31TRIPS-47THB-25TRIP-BEFORE-35CLIFF",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-bts-2026",
+      "sourceRefs": [
+        "BTS-BreakEven-2026-04-01-Adult-47THB-31Trips"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "singleFareThb": "47",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "31"
+      },
+      "expected": {
+        "totalTripsPer30d": "31",
+        "pkg25TotalThb": "1182",
+        "pkg35TotalThb": "1190",
+        "cheapestOptionCode": "2",
+        "bestCostThb": "1182",
+        "secondBestCostThb": "1190",
+        "savingsVsNextBestThb": "8"
+      },
+      "derivation": [
+        "31 trips: 25-Trip + 6*47 = 1,182 THB < 1,190 THB (35-Trip) -> 25-Trip wins by 8 THB."
+      ]
+    },
+    {
+      "id": "TH-BTS-12-ADULT-32TRIPS-47THB-35TRIP-AT-CLIFF",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-bts-2026",
+      "sourceRefs": [
+        "BTS-BreakEven-2026-04-01-Adult-47THB-32Trips"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "singleFareThb": "47",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "32"
+      },
+      "expected": {
+        "totalTripsPer30d": "32",
+        "pkg25TotalThb": "1229",
+        "pkg35TotalThb": "1190",
+        "cheapestOptionCode": "3",
+        "bestCostThb": "1190",
+        "secondBestCostThb": "1229",
+        "savingsVsNextBestThb": "39"
+      },
+      "derivation": [
+        "32 trips: 25-Trip + 7*47 = 1,229 THB > 1,190 THB (35-Trip) -> 35-Trip wins by 39 THB."
+      ]
+    },
+    {
+      "id": "TH-BTS-13-EXACT-TIE-ADULT-15TRIPS-38THB",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-bts-2026",
+      "sourceRefs": [
+        "BTS-ExactTie-2026-04-01-Adult-15Trips-38THB"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "singleFareThb": "38",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "15"
+      },
+      "expected": {
+        "totalTripsPer30d": "15",
+        "paygTotalThb": "570",
+        "pkg15TotalThb": "570",
+        "cheapestOptionCode": "0",
+        "bestCostThb": "570",
+        "secondBestCostThb": "570",
+        "savingsVsNextBestThb": "0"
+      },
+      "derivation": [
+        "Exact tie: 15 * 38 = 570 THB == Adult 15-Trip 570 THB -> PAYG (0) tie-breaks for lower commitment."
+      ]
+    },
+    {
+      "id": "TH-BTS-14-EXACT-TIE-STUDENT-15TRIPS-31THB",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-bts-2026",
+      "sourceRefs": [
+        "BTS-ExactTie-2026-04-01-Student-15Trips-31THB"
+      ],
+      "input": {
+        "fareTier": "student",
+        "singleFareThb": "31",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "15"
+      },
+      "expected": {
+        "totalTripsPer30d": "15",
+        "paygTotalThb": "465",
+        "pkg15TotalThb": "465",
+        "cheapestOptionCode": "0",
+        "bestCostThb": "465",
+        "secondBestCostThb": "465",
+        "savingsVsNextBestThb": "0"
+      },
+      "derivation": [
+        "Exact tie: 15 * 31 = 465 THB == Student 15-Trip 465 THB -> PAYG (0) tie-breaks for lower commitment."
+      ]
+    },
+    {
+      "id": "TH-BTS-15-EXACT-TIE-PKG-VS-PKG-STUDENT-30TRIPS-44THB",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-bts-2026",
+      "sourceRefs": [
+        "BTS-ExactTie-PkgVsPkg-Student-30Trips-44THB"
+      ],
+      "input": {
+        "fareTier": "student",
+        "singleFareThb": "44",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "30"
+      },
+      "expected": {
+        "totalTripsPer30d": "30",
+        "paygTotalThb": "1320",
+        "pkg15TotalThb": "1125",
+        "pkg25TotalThb": "945",
+        "pkg35TotalThb": "945",
+        "cheapestOptionCode": "2",
+        "bestCostThb": "945",
+        "secondBestCostThb": "945",
+        "savingsVsNextBestThb": "0",
+        "savingsVsPaygThb": "375"
+      },
+      "derivation": [
+        "Package-vs-package exact tie (PAYG is 1,320 THB): Student 25-Trip + 5*44 = 945 THB == Student 35-Trip 945 THB.",
+        "Tie-breaks to 25-Trip (code 2) with 0 THB diff vs 35-Trip and 375 THB savings vs PAYG."
+      ]
+    },
+    {
+      "id": "TH-BTS-16-ZERO-TRIPS-BOUNDARY",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-bts-2026",
+      "sourceRefs": [
+        "BTS-ZeroTrips-Boundary"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "singleFareThb": "47",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "0"
+      },
+      "expected": {
+        "weeklyCommuteDays": "0",
+        "totalTripsPer30d": "0",
+        "paygTotalThb": "0",
+        "pkg15TotalThb": "570",
+        "pkg25TotalThb": "900",
+        "pkg35TotalThb": "1190",
+        "cheapestOptionCode": "0",
+        "bestCostThb": "0",
+        "secondBestCostThb": "570",
+        "savingsVsNextBestThb": "570",
+        "effectiveCostPerTripThb": "0",
+        "annualEstimateThb": "0"
+      },
+      "derivation": [
+        "0 trips/30d -> PAYG costs 0 THB and effectiveCostPerTripThb is 0 without division-by-zero."
+      ]
+    },
+    {
+      "id": "TH-BTS-17-MAX-BOUNDARY-7DAYS-40EXTRA",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-bts-2026",
+      "sourceRefs": [
+        "BTS-MaxBoundary-7Days-40Extra"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "singleFareThb": "47",
+        "weekdayDays": "5",
+        "weekendDays": "2",
+        "extraTripsPer30d": "40"
+      },
+      "expected": {
+        "weeklyCommuteDays": "7",
+        "commuteTripsPer30d": "60",
+        "totalTripsPer30d": "100",
+        "excess35Trips": "65",
+        "paygTotalThb": "4700",
+        "pkg15TotalThb": "4565",
+        "pkg25TotalThb": "4425",
+        "pkg35TotalThb": "4245",
+        "cheapestOptionCode": "3",
+        "bestCostThb": "4245",
+        "secondBestCostThb": "4425",
+        "savingsVsNextBestThb": "180",
+        "savingsVsPaygThb": "455",
+        "effectiveCostPerTripThb": "42",
+        "annualEstimateThb": "50940"
+      },
+      "derivation": [
+        "Max bounds (5 wd + 2 we = 7 d/wk, 40 extra) = 100 trips/30d.",
+        "35-Trip (1,190 + 65*47 = 4,245 THB) beats 25-Trip (4,425 THB) by 180 THB and PAYG (4,700 THB) by 455 THB."
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "TH-BTS-AMOUNT-001: Exact whole THB integer parser (0..100000 THB), rejecting decimals, commas, grouping spaces, and negatives",
+      "digits": 0,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "100000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,190",
+        null
+      ],
+      "extra": [
+        [
+          "47",
+          47
+        ],
+        [
+          "570",
+          570
+        ],
+        [
+          "1190",
+          1190
+        ],
+        [
+          "47.5",
+          null
+        ],
+        [
+          "-1",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "singleFareField": {
+        "basis": "TH-BTS-FIELD-SINGLEFARE-001: singleFareThb accepts whole integers 17..47 and retracts paygTotalThb on empty, <17, >47, decimal, or negative",
+        "field": "singleFareThb",
+        "outputId": "paygTotalThb",
+        "valid": [
+          "47",
+          1692
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "16",
+            null
+          ],
+          [
+            "48",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "47.5",
+            null
+          ],
+          [
+            "17",
+            612
+          ],
+          [
+            "35",
+            1260
+          ]
+        ]
+      },
+      "weekdayDaysField": {
+        "basis": "TH-BTS-FIELD-WEEKDAYS-001: weekdayDays accepts whole integers 0..5 and retracts weeklyCommuteDays on invalid/out-of-range values",
+        "field": "weekdayDays",
+        "outputId": "weeklyCommuteDays",
+        "valid": [
+          "4",
+          4
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "3.5",
+            null
+          ],
+          [
+            "6",
+            null
+          ],
+          [
+            "0",
+            0
+          ],
+          [
+            "5",
+            5
+          ]
+        ]
+      },
+      "weekendDaysField": {
+        "basis": "TH-BTS-FIELD-WEEKEND-001: weekendDays accepts whole integers 0..2 (keeping weekday+weekend <= 7) and retracts on invalid values",
+        "field": "weekendDays",
+        "outputId": "weeklyCommuteDays",
+        "valid": [
+          "0",
+          4
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "1.5",
+            null
+          ],
+          [
+            "3",
+            null
+          ],
+          [
+            "1",
+            5
+          ],
+          [
+            "2",
+            6
+          ]
+        ]
+      },
+      "extraTripsField": {
+        "basis": "TH-BTS-FIELD-EXTRA-001: extraTripsPer30d accepts whole integers 0..40 and retracts totalTripsPer30d on invalid values",
+        "field": "extraTripsPer30d",
+        "outputId": "totalTripsPer30d",
+        "valid": [
+          "2",
+          36
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "2.5",
+            null
+          ],
+          [
+            "41",
+            null
+          ],
+          [
+            "0",
+            34
+          ],
+          [
+            "40",
+            74
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "paygToPkg15Cliff": {
+        "basis": "TH-BTS-BOUNDARY-PAYG-15-13: Adult 47 THB flips from PAYG (12 trips = 564 THB) to 15-Trip (13 trips = 570 THB)",
+        "field": "extraTripsPer30d",
+        "outputId": "cheapestOptionCode",
+        "before": [
+          {
+            "fareTier": "adult",
+            "singleFareThb": "47",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPer30d": "12"
+          },
+          0
+        ],
+        "at": [
+          {
+            "fareTier": "adult",
+            "singleFareThb": "47",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPer30d": "13"
+          },
+          1
+        ],
+        "after": [
+          {
+            "fareTier": "adult",
+            "singleFareThb": "47",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPer30d": "14"
+          },
+          1
+        ]
+      },
+      "pkg15ToPkg25Cliff": {
+        "basis": "TH-BTS-BOUNDARY-15-25-23: Adult 47 THB flips from 15-Trip (22 trips = 899 THB) to 25-Trip (23 trips = 900 THB)",
+        "field": "extraTripsPer30d",
+        "outputId": "cheapestOptionCode",
+        "before": [
+          {
+            "fareTier": "adult",
+            "singleFareThb": "47",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPer30d": "22"
+          },
+          1
+        ],
+        "at": [
+          {
+            "fareTier": "adult",
+            "singleFareThb": "47",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPer30d": "23"
+          },
+          2
+        ],
+        "after": [
+          {
+            "fareTier": "adult",
+            "singleFareThb": "47",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPer30d": "24"
+          },
+          2
+        ]
+      },
+      "pkg25ToPkg35Cliff": {
+        "basis": "TH-BTS-BOUNDARY-25-35-32: Adult 47 THB flips from 25-Trip (31 trips = 1182 THB) to 35-Trip (32 trips = 1190 THB)",
+        "field": "extraTripsPer30d",
+        "outputId": "cheapestOptionCode",
+        "before": [
+          {
+            "fareTier": "adult",
+            "singleFareThb": "47",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPer30d": "31"
+          },
+          2
+        ],
+        "at": [
+          {
+            "fareTier": "adult",
+            "singleFareThb": "47",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPer30d": "32"
+          },
+          3
+        ],
+        "after": [
+          {
+            "fareTier": "adult",
+            "singleFareThb": "47",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPer30d": "33"
+          },
+          3
+        ]
+      }
+    }
+  }
+}

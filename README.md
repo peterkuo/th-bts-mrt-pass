@@ -1,45 +1,32 @@
-# th-bts-mrt-pass
+# Bangkok BTS Xtreme Savings Calculator (`th-bts-mrt-pass`)
 
-A starter counter for iPhone, iPad, Android phones and tablets, and desktop browsers. Press + or − to count. Clear resets the value. The count is kept in memory.
+> **`v001 · Beta`** · `(A)`-class Thailand regional calculator (`data-region="TH"`, `TH-10`, `Asia/Bangkok`, `THB`, UI `[th, en]`).
 
-## Page views
+Compare **Bangkok BTS Green Line Core (26 stations)** **Pay-As-You-Go** single-journey fares (THB 17–47) against **BTS Xtreme Savings Long-Journey** 30-day trip packages (**15 / 25 / 35 trips**) for **Adult** and **Student** Rabbit Cards — 100% local in the browser, exact whole-THB `BigInt` math, offline HTML ready, and privacy-first default-deny Share.
 
-On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/th-bts-mrt-pass/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
+## Official 2026 Tariff Basis
 
-## Updates and offline use
+- **Effective Period**: `2026-04-01` to `2026-12-31` (`reviewDue: 2027-01-01`, `Asia/Bangkok`; BTS Xtreme Savings promo period `2026-04-01` to `2027-03-31`, `https://btsapp1.bts.co.th/website/XtremeSavings/index.html`).
+- **BTS Xtreme Savings Long-Journey 30-Day Packages** (Core 26 stations: Mo Chit N8–On Nut E9 & National Stadium W1–Wongwian Yai S8):
+  - **Adult**: 15 Trips = **570 THB** (38/trip) · 25 Trips = **900 THB** (36/trip) · 35 Trips = **1,190 THB** (34/trip)
+  - **Student**: 15 Trips = **465 THB** (31/trip) · 25 Trips = **725 THB** (29/trip) · 35 Trips = **945 THB** (27/trip)
+  - *(Note: BTS also sells separate **Short-Journey** ≤4 stations packages at **405 / 650 / 875 THB**, excluded from this calculator.)*
+- **BTS Core Single-Journey Fares**: 17 / 25 / 28 / 32 / 35 / 40 / 43 / 47 THB (1 to 8+ stations).
+- **BMA Green Line Extensions (Effective 2025-11-01)**: Old 15 THB flat rate cancelled; distance-based 17–45 THB (combined cap 65 THB Adult / 49 THB Student; promotional Xtreme Savings extension add-on capped at 25 THB Adult / 17 THB Student for 5+ extension stations). Excluded from core calculation and disclosed in Help.
+- **MRT Blue Line & 2026–2027 Policy Status**:
+  - MRT Purple Line & SRT Red Line original 20 THB flat-fare pilot transitioned from `2025-12-01` to a **40 THB/day Adult** (**30 THB/day Student**) EMV contactless daily cap (extended through `2027-12-31`).
+  - MRT Blue Line fares revised to **17–44 THB** effective `2026-07-03` (`metro.bemplc.co.th`).
+  - Starting `2027-01-01`, the Thai Cabinet approved a multi-line **17–45 THB per-trip cap** for registered Thai nationals via Paotang (foreign nationals pay standard distance fares); per `https://www.thaigov.go.th/th/news/171786`, the 40 THB Red/Purple daily cap and the 17–45 THB cross-line cap are **mutually exclusive (choose one)**.
 
-Browser tabs check for a new release each time you open or reload the page. An installed app keeps a separate copy. Use **? → Check for updates and install** in the installed app to upgrade it. If you have work in progress, reopen the app after finishing. Both modes can use their last complete copy offline. Clearing site data can remove cached versions.
+## Verification
 
-To keep a version, download its offline HTML before updating. The saved file stays on that version even when connected to the internet. Keep the old file and download a new copy after updating the website.
-
-With the page focused, use Ctrl+S, ⌘S or **? → Download offline HTML**. Open the saved file in a browser with JavaScript enabled. Download it again for updates.
-
-For iPhone and iPad, use Safari’s Share menu and Add to Home Screen. For Android phones and tablets, open Chrome’s menu and choose Install or Add to Home screen. Launch once online to cache the app.
-
-Automatic uses the browser’s primary language or English if unsupported. Choose from 18 languages. Only the language preference is saved locally.
-
-## Version history
-
-Open Help (?) and expand **Version history** while online. The three most recent older releases appear first. Choose **Open** to try a fixed version in a separate tab or **Download** to keep its standalone HTML. Each release has separate preferences. Your current tab and installed version stay in place.
-
-On an authorized release, `node tools/publish.mjs` archives the previous published build and keeps the preview number. Verify the previous deployment first. To backfill a reviewed release, run `node tools/history.mjs <full-commit-id>` with its confirmed Git ID on the history of `origin/main`. Check the resulting `history/index.json`, matching HTML, license and isolated storage. Exclude unsafe versions in `tools/blocked-versions.json` and remove their files and index entries.
-
-## Development
-
-Use Node.js 22.15+ or 24+ and Git. Run from the project root.
-
-```sh
-node tools/prepare-preview.mjs
+```powershell
 node --test tools/verify.mjs
-node tools/preview.mjs
+node ../webapp-kit/tools/test-profile.mjs . --require-confirmed
+node ../webapp-kit/tools/stability-lint.mjs . --strict
+node ../webapp-kit/tools/stability-smoke.mjs .
 ```
 
-Check that origin/main reflects the last push. The first preview uses v001. Changes after a release use its next number. Starting the preview server also prepares the version and offline build. Repeat the preparation command after edits to regenerate the download without advancing the number. An unchanged published checkout keeps its original version.
+## License
 
-Open [the preview](http://127.0.0.1:4173/). A different port can be passed as the last argument. After release authorization, use `node tools/publish.mjs` on clean main with the confirmed origin. Fill all 18 localized display names in `tools/directory-names.json` before publishing. Both Chinese entries need Chinese text. The initial test skips an entirely blank map. The publisher always checks the names before archiving or pushing and verifies the preview number against the remote. The publisher uses the sibling webapp-kit and webApps checkouts and authenticated GitHub CLI to verify the public deployment and update the shared directory. Retry the same command after fixing a failed sync. Check the live UI separately.
-
-## Author and license
-
-I write under the pen name TaiOne, which sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.
-
-[MIT License](LICENSE) · [Handoff](docs/HANDOFF.md)
+MIT License © 2026 TaiOne.

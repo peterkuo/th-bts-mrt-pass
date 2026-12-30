@@ -1,47 +1,30 @@
-# th-bts-mrt-pass 接手紀錄
+# Handoff (`th-bts-mrt-pass`)
 
-## 施工前查核與適用條件
+- **App**: `th-bts-mrt-pass` — Bangkok BTS Xtreme Savings Long-Journey 15/25/35-Trip Packages vs. Pay-As-You-Go Calculator (`TH`)
+- **Version**: `v001 · Beta`
+- **Class / Region**: `(A)`-class (`data-region="TH"`, `TH-10`, `Asia/Bangkok`, `THB`, UI `[th, en]`, 18-language `tools/directory-names.json`)
+- **Test Profile**: [tools/test-profile.json](../tools/test-profile.json) (`status: "confirmed"`, `checkedVersion: "v001"`)
+- **Publish Status**: Codex Round-2 audited (`97/100 PASS: 0 P0 / 0 P1`, 17/17 Oracles + 192 fields), committed locally on `main`, registered in Local `catalog.mjs`, and unlocked for standing GH Publisher (`GH 發布員`).
 
-- R227 開工、動手、送驗、複驗、交付發布前及收到更新時查共用庫 docs/RULE-DELTA.md。記錄原採用 audit 回條、條款修訂、依據版本、任務、版號與完整 SHA、補驗或沿用依據，保留前一筆。未補驗不得沿用舊通過。
+## Verified Official 2026 Tariff Sources
 
-- R223 開工及收尾跑 `node ../webapp-kit/tools/knowledge-links.mjs inbox th-bts-mrt-pass`，依 [知識庫](KNOWLEDGE.md) 更新宣告。記錄應複驗、提煉與不必同步的原因，投遞、實收、逐案採用證據或不適用理由、獨立複驗或覆核分列。既有投遞須追到獨立通過。R225 逐問題記 ID、版號、問題與解法、處置、依據、影響和實測，P0/P1 交獨立覆核。
+1. **BTS Xtreme Savings Long-Journey 30-Day Packages** (`https://btsapp1.bts.co.th/website/XtremeSavings/index.html`, promo period `2026-04-01` to `2027-03-31`):
+   - Core 26 stations (Mo Chit–On Nut & National Stadium–Wongwian Yai):
+   - Adult: 15-Trip = `570 THB` (38/trip), 25-Trip = `900 THB` (36/trip), 35-Trip = `1,190 THB` (34/trip).
+   - Student: 15-Trip = `465 THB` (31/trip), 25-Trip = `725 THB` (29/trip), 35-Trip = `945 THB` (27/trip).
+   - Disclosed exclusion: BTS Short-Journey (≤4 stations) packages (`405 / 650 / 875 THB`).
+2. **BTS Green Line Core & Extension Revision** (`https://www.bts.co.th/eng/routemap.html`, effective `2025-11-01`):
+   - Core single-journey: `17 / 25 / 28 / 32 / 35 / 40 / 43 / 47 THB`.
+   - Extensions (Mo Chit–Khu Khot, On Nut–Kheha, Wongwian Yai–Bang Wa): old 15 THB flat fee abolished `2025-11-01`, replaced by distance-based `17–45 THB` (combined max `65 THB` Adult / `49 THB` Student; Xtreme Savings 5+ ext station promo add-on capped at `25 THB` Adult / `17 THB` Student).
+3. **MRT & SRT Red Line Policy Status** (`https://www.mrta.co.th`, `https://metro.bemplc.co.th`, `https://www.thaigov.go.th/th/news/171786`):
+   - Purple + Red Line original 20 THB flat pilot transitioned from `2025-12-01` to `40 THB/day` Adult (`30 THB/day` Student) EMV contactless cap (extended through `2027-12-31`).
+   - MRT Blue Line CPI revision: `17–44 THB` effective `2026-07-03`.
+   - Starting `2027-01-01`, multi-line `17–45 THB/trip` cap for registered Thai nationals via Paotang (`reviewDue: "2027-01-01"`); per `thaigov.go.th/th/news/171786`, the `40 THB` Red/Purple daily cap and `17–45 THB` cross-line cap are mutually exclusive (choose one).
 
-- [核心任務與設備適用矩陣](../tools/test-profile.json) 為唯一設定。從本專案執行 `node ../webapp-kit/tools/test-profile.mjs .` 取得同源摘要。初審用 `--packet`。開工前核對真人定案、必要硬體與支援範圍，交付前核對版號並確認，草案不算驗收通過。
+## Architecture & Codex R1 Fixes Applied
 
-- 記錄查核日期、規範摘要、上次差異、適用要求及驗收證據。確認主要裝置、必要硬體、公開範圍、行動輸入、高頻手持、實物參考、Siri、多份安裝及啟動設定。
-- 逐項區分不適用、核准特例、暫緩、未驗收。記錄要求編號、原因、核准依據、限制、替代驗收與重新檢討時機。
-
-## 預覽編號
-
-使用 node tools/prepare-preview.mjs 預先編號並重建離線檔，記錄正式版與本輪預覽號。反覆預覽、提交、重試及發布均沿用本輪號碼。
-
-## 歷史版本
-
-- 「？」→「歷史版本」按需讀取 history/index.json。先列最近三個較舊版本，可展開全部。開啟另分頁並只傳語言，下載相同的固定 HTML。各版本儲存鍵分開，不替換目前頁面或安裝版本，不快取整套歷史檔。
-- 發布前確認前次遠端提交對應成功發布的版本。tools/publish.mjs 在確認預覽號後以 tools/history.mjs 擷取該提交的 offline.html、版號與原始授權。首版空清單，往後只補缺版。回補前逐版核對推送或部署紀錄、授權及儲存方式。重大風險版列入 tools/blocked-versions.json，移除索引項目和對應檔案並驗證。
-
-## 正式站瀏覽統計
-
-- 使用 taione 的 GoatCounter，限定正式站 /th-bts-mrt-pass/ 及其 index.html。線上頂層頁面可見時只計一次，僅傳固定路徑、固定標題及隨機防快取值。不載入第三方統計腳本。此設定取代先前統計相關紀錄，搜尋驗證維持原狀。
-- 執行 node --test tools/verify.mjs 檢查私人參數隔離及離線、預覽、其他路徑不計數。發布時另核對正式請求，後台收件須獨立確認。
-
-## 共用測試清單
-
-依 webapp-kit 的 publishing.md 把 th-bts-mrt-pass 登記到所有 App 共用的 webApps.html。測試及發布後刷新該列，確認 Local 和 GitHub Pages 連結及版本。此處記錄是否已同步，私人網路位址只留在本機。
-
-## GitHub 公開目錄與頂端驗收
-
-- 填妥並核對 tools/directory-names.json 的 18 語系當地名稱，繁簡中文均須含中文。記錄各語系顯示與搜尋驗收。發布後記錄自動登錄結果、正式連結、目錄版號與 README 來源連結。只登錄公開網站，清單本身不自列。
-- 記錄重要控制項相對安全區的額外間距、手機和平板直橫向瀏覽器與主畫面頂端清晰度。分開記錄模擬與實機結果。
-
-## 專案狀態
-
-- 依 design.md 記錄螢幕鍵盤遮擋與捲動的實機結果、模擬結果及待測項目。以電腦和實體鍵盤為主時，記錄另行確認的行動輸入範圍。
-
-- 擬真工具記錄參考來源、機型與使用場景，分開記錄實物行為、經確認的數位延伸、調整原因及待討論事項。
-
-- 初始狀態為本機計數器示範。接下來實作真正的產品、各語系、正式圖示、功能測試與公開說明。
-- 執行指令見 README.md。主畫面圖示由 tools/icons.mjs 首次產生，後續切勿覆蓋自訂圖示。offline.html 由建置工具產生，須與來源一起提交。
-- GitHub 擁有者、可見性、Pages 網址、英文 About、SEO、網站地圖、GoatCounter、Google 驗證均待該產品確認。不要沿用其他網站的帳號、憑證或驗證碼。
-- 記錄使用者決策、共用規則變更、已執行的自動測試、模擬、實機驗證與待辦。依已確認的裝置與功能範圍驗收 iOS、iPadOS、Android、桌面、主畫面啟動、單檔下載及斷網重開。
-- 分別記錄瀏覽器每次開啟自動查版、獨立安裝版問號手動更新、快取隔離、單檔不更新、離線、失敗回復和各語系說明的驗收結果。不可在使用中強制重載。
+- **P0-01**: Updated all 6 official `2026-04-01` BTS Xtreme Savings Long-Journey prices (`570/900/1,190` Adult; `465/725/945` Student) and `effectiveFrom: "2026-04-01"`.
+- **P1-01**: Added unreachable break-even guard (`> allowance` returns `-1` in descriptor, renders localized `"None (> 15)"` / `"ไม่คุ้มทุน (> 15)"` and `"None (> 35)"` / `"ไม่คุ้มทุน (> 35)"`).
+- **P1-02**: Neutral dynamic tie-state insight copy naming `{winner}` and `{next}` at `{cost}` (never hardcoding PAYG), backed by package-vs-package tie Oracle (`TH-BTS-15-EXACT-TIE-PKG-VS-PKG-STUDENT-30TRIPS-44THB`).
+- **P2-01 & P2-02**: Disclosed Short-Journey (≤4 stations, `405/650/875 THB`) exclusion and `2027-01-01` mutually exclusive 40 THB vs 17–45 THB rule (`thaigov.go.th/th/news/171786`).
+- 17 independent hand-calculated Oracles + 8 R230 probes.

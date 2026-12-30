@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="th" data-region="TH">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="th-bts-mrt-pass — a simple offline counter for phones, tablets and desktops.">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="คำนวณแพ็กเกจ BTS Xtreme Savings (TH 2026): เทียบจ่ายตามจริง (17–47 บาท) กับแพ็กเกจ 15 / 25 / 35 เที่ยว 30 วัน พร้อมข้อมูลส่วนต่อขยายและนโยบาย MRT/สายสีแดง 100% ในเบราว์เซอร์">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="th-bts-mrt-pass">
-  <meta property="og:description" content="th-bts-mrt-pass — a simple offline counter for phones, tablets and desktops.">
-  <title>th-bts-mrt-pass</title>
+  <meta property="og:title" content="Bangkok BTS Xtreme Savings Calculator — 15/25/35-Trip vs. Pay-As-You-Go (TH)">
+  <meta property="og:description" content="Compare Bangkok BTS Green Line Core Pay-As-You-Go (17–47 THB) vs. Xtreme Savings 15/25/35-trip 30-day packages for Adult &amp; Student in exact whole THB.">
+  <title>คำนวณแพ็กเกจ BTS Xtreme Savings</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -24,59 +27,266 @@
   <!-- /web:head -->
 </head>
 <body>
-  <main>
-    <header>
-      <strong dir="ltr">th-bts-mrt-pass</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+  <main data-region="TH">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><circle cx="8.5" cy="14.5" r="1"/><circle cx="15.5" cy="14.5" r="1"/><path d="m8 18-2 3"/><path d="m16 18 2 3"/></svg>
+          <strong id="appTitle" data-text="appTitle">คำนวณแพ็กเกจ BTS Xtreme Savings</strong>
+          <span class="region-pill" dir="ltr" data-text="regionBadge">TH · BTS 2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="เลิกทำ" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="ทำซ้ำ" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="วิธีใช้และการตั้งค่า" aria-haspopup="dialog">?</button>
+      </div>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">อัตราค่าโดยสาร BTS หลัก (17–47 บาท) แพ็กเกจ Xtreme Savings และส่วนต่อขยายใหม่เริ่ม 1 พ.ย. 2568 โปรดตรวจสอบอัตราล่าสุดที่ bts.co.th และ mrta.co.th สำหรับนโยบายปี 2570</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">ข้อมูลที่บันทึกไว้ใช้รูปแบบใหม่กว่าหรืออ่านไม่ได้ ระบบจึงใช้ค่าเริ่มต้นที่ปลอดภัย</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">ล้างข้อมูลที่บันทึก</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">เกิดข้อผิดพลาดที่ไม่คาดคิด กรุณารีเซ็ตข้อมูลหรือโหลดหน้าใหม่</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">รีเซ็ต</button>
+    </div>
+
+    <div class="workbench-grid">
+      <section class="card hero-card" aria-live="polite">
+        <div class="hero-head">
+          <span class="label" data-text="heroLabel">ทางเลือก BTS สายสีเขียวหลักที่คุ้มสุดใน 30 วัน</span>
+          <span id="statusPill" class="status-pill" data-status="ok">แพ็กเกจ 35 เที่ยว · ประหยัด ฿180</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="bestCostOut" dir="ltr">แพ็กเกจ 35 เที่ยว · ฿1,237 / 30 วัน</output>
+          <span id="savingsInlineOut" class="sub-metric num" dir="ltr">ประหยัด ฿180/30 วัน เทียบอันดับรอง · เฉลี่ย ฿34/เที่ยว (36 เที่ยว/30 วัน)</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span id="barPaygLabel" class="bar-label" data-text="barPaygLabel">จ่ายตามจริง (เที่ยวเดียว)</span>
+            <div class="bar-track"><span id="barPaygFill" class="bar-fill bar-option" style="width:100%"></span></div>
+            <strong id="barPaygVal" class="bar-val num" dir="ltr">฿1,692</strong>
+          </div>
+          <div class="bar-row">
+            <span id="barPkg15Label" class="bar-label" data-text="barPkg15Label">15 เที่ยว (+21 เที่ยว)</span>
+            <div class="bar-track"><span id="barPkg15Fill" class="bar-fill bar-option" style="width:92.0%"></span></div>
+            <strong id="barPkg15Val" class="bar-val num" dir="ltr">฿1,557</strong>
+          </div>
+          <div class="bar-row">
+            <span id="barPkg25Label" class="bar-label" data-text="barPkg25Label">25 เที่ยว (+11 เที่ยว)</span>
+            <div class="bar-track"><span id="barPkg25Fill" class="bar-fill bar-option" style="width:83.7%"></span></div>
+            <strong id="barPkg25Val" class="bar-val num" dir="ltr">฿1,417</strong>
+          </div>
+          <div class="bar-row">
+            <span id="barPkg35Label" class="bar-label" data-text="barPkg35Label">35 เที่ยว (+1 เที่ยว)</span>
+            <div class="bar-track"><span id="barPkg35Fill" class="bar-fill bar-option is-winner" style="width:73.1%"></span></div>
+            <strong id="barPkg35Val" class="bar-val num accent-text" dir="ltr">฿1,237</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiTripsLabel">เที่ยวเดินทาง / 30 วัน</span>
+            <strong id="tripsOut" class="num" dir="ltr">36 เที่ยว</strong>
+            <small id="tripsSub" class="cell-sub num" dir="ltr">ไป-กลับ 4 วัน/สัปดาห์ + พิเศษ 2 เที่ยว</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiPerTripLabel">ค่าโดยสารเฉลี่ย / เที่ยว</span>
+            <strong id="perTripOut" class="num accent-text" dir="ltr">฿34</strong>
+            <small id="perTripSub" class="cell-sub num" dir="ltr">ประมาณการ 12 รอบ (360 วัน): ฿14,844</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiBreakEvenLabel">จุดคุ้มทุนแพ็กเกจ 15 เที่ยว</span>
+            <strong id="breakEvenOut" class="num" dir="ltr">13 เที่ยว / 30 วัน</strong>
+            <small id="breakEvenSub" class="cell-sub num" dir="ltr">จุดคุ้มทุน 35 เที่ยว: 26 เที่ยว/30 วัน</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiSavingsPaygLabel">ประหยัดเทียบจ่ายตามจริง</span>
+            <strong id="savingsPaygOut" class="num accent-text" dir="ltr">฿455</strong>
+            <small id="savingsPaygSub" class="cell-sub num" dir="ltr">ราคาแพ็กเกจ: ฿570 / ฿900 / ฿1,190</small>
+          </div>
+        </div>
+
+        <p id="insightBanner" class="insight-banner"></p>
+      </section>
+
+      <section class="card controls-card">
+        <div class="field">
+          <span class="label" data-text="presetLabel">ตัวอย่างด่วน (4 ผู้ชนะต่างกัน)</span>
+          <div class="preset-grid-4" role="group">
+            <button id="presetPaygBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetPayg">ระยะสั้น · ฿28</button>
+            <button id="presetPkg15Btn" type="button" class="preset-btn" aria-pressed="false" data-text="presetPkg15">2 วัน/สัปดาห์ · 15 เที่ยว</button>
+            <button id="presetPkg25Btn" type="button" class="preset-btn" aria-pressed="false" data-text="presetPkg25">ไฮบริด 3 วัน · 25 เที่ยว</button>
+            <button id="presetPkg35Btn" type="button" class="preset-btn" aria-pressed="true" data-text="presetPkg35">ทำงาน 4 วัน+ · 35 เที่ยว</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" data-text="fareTierLabel">ประเภทบัตร Rabbit (BTS Xtreme Savings ระยะไกล)</span>
+          <div class="seg-row-2" role="group">
+            <button type="button" class="seg-btn" data-fare-tier="adult" aria-pressed="true" data-text="tierAdult">บุคคลทั่วไป (฿570 / ฿900 / ฿1,190)</button>
+            <button type="button" class="seg-btn" data-fare-tier="student" aria-pressed="false" data-text="tierStudent">นักเรียน/นักศึกษา (฿465 / ฿725 / ฿945)</button>
+          </div>
+          <small id="tierHint" class="tier-hint">สายสีเขียวหลัก 26 สถานี รอบ 1 เม.ย. 2569 (ระยะไกล): 15 เที่ยว ฿570 (฿38) · 25 เที่ยว ฿900 (฿36) · 35 เที่ยว ฿1,190 (฿34)</small>
+        </div>
+
+        <div class="field">
+          <label for="singleFareInput" class="label" data-text="singleFareLabel">ค่าโดยสารเที่ยวเดียวสายหลักต่อเที่ยว (17–47 บาท)</label>
+          <div class="stepper">
+            <button id="singleFareDown" type="button" aria-label="-1">−1</button>
+            <input size="1" id="singleFareInput" type="text" inputmode="numeric" autocomplete="off" data-min="17" data-max="47" value="47" dir="ltr">
+            <button id="singleFareUp" type="button" aria-label="+1">+1</button>
+          </div>
+        </div>
+
+        <div class="days-grid-2">
+          <div class="field">
+            <label for="weekdayDaysInput" class="label" data-text="weekdayDaysLabel">วันทำงาน จ.–ศ. ต่อสัปดาห์ (0–5)</label>
+            <div class="stepper">
+              <button id="weekdayDaysDown" type="button" aria-label="-1">−1</button>
+              <input size="1" id="weekdayDaysInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="5" value="4" dir="ltr">
+              <button id="weekdayDaysUp" type="button" aria-label="+1">+1</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="weekendDaysInput" class="label" data-text="weekendDaysLabel">วันเสาร์–อาทิตย์ต่อสัปดาห์ (0–2)</label>
+            <div class="stepper">
+              <button id="weekendDaysDown" type="button" aria-label="-1">−1</button>
+              <input size="1" id="weekendDaysInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="2" value="0" dir="ltr">
+              <button id="weekendDaysUp" type="button" aria-label="+1">+1</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="extraTripsInput" class="label" data-text="extraTripsLabel">เที่ยวพิเศษเพิ่มเติมต่อ 30 วัน (0–40)</label>
+          <div class="stepper">
+            <button id="extraTripsDown" type="button" aria-label="-1">−1</button>
+            <input size="1" id="extraTripsInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="40" value="2" dir="ltr">
+            <button id="extraTripsUp" type="button" aria-label="+1">+1</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card actions-card">
+        <p class="statutory-bar" data-text="formulaRuleBar">คำนวณบาทเต็มแม่นยำ (BigInt HALF_UP/CEIL) · ปัดรอบ 30 วันครั้งเดียว · เที่ยวเกินแพ็กเกจคิดอัตราจ่ายตามจริง · ไม่รวมค่าส่วนต่อขยาย/MRT</p>
+        <div class="trace-meta" dir="ltr">
+          <span data-text="traceLabel">ชุดกติกาที่ใช้งาน:</span>
+          <code id="traceRuleVal">th-bts-2026 · 2026-12-30</code>
+        </div>
+
+        <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span data-text="shareIncludeScenarioLabel">แนบข้อมูลวันเดินทาง ค่าโดยสาร และลิงก์ #-พารามิเตอร์ตอนแชร์</span>
+        </button>
+
+        <div class="action-row">
+          <button id="shareBtn" type="button" class="btn-primary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+            <span data-text="shareResultBtn">แชร์</span>
+          </button>
+          <button id="copySummary" type="button" class="btn-secondary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-text="copySummary">คัดลอก</span>
+          </button>
+          <button id="exportCsvBtn" type="button" class="btn-ghost" data-text="exportCsvBtn">CSV</button>
+          <button id="printBtn" type="button" class="btn-ghost" data-text="printBtn">พิมพ์</button>
+          <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">รีเซ็ต</button>
+        </div>
+
+        <div id="copyFallbackBox" class="copy-fallback" hidden>
+          <div class="copy-fallback-head">
+            <label for="copyFallbackArea" data-text="copyManualHint">เลือกและคัดลอกสรุปผลคำนวณ:</label>
+            <button id="closeCopyFallbackBtn" type="button" class="btn-ghost" data-text="close">ปิด</button>
+          </div>
+          <textarea id="copyFallbackArea" rows="4" readonly></textarea>
+        </div>
+
+        <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+      </section>
+    </div>
   </main>
+
   <dialog aria-labelledby="guide">
     <form method="dialog">
-      <h2 id="guide" data-text="help">Help</h2>
-      <button id="close" aria-label="Close">×</button>
+      <h2 id="guide" data-text="help">วิธีใช้และการตั้งค่า</h2>
+      <button id="close" aria-label="ปิด">×</button>
     </form>
+
     <div class="lang-row">
-      <label for="language" data-text="language">Language</label>
-      <select id="language" aria-label="Language"></select>
+      <label for="language" data-text="language">ภาษา</label>
+      <select id="language" aria-label="ภาษา"></select>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+
+    <button id="share" type="button" class="share-top-btn">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+      <span data-text="share">แชร์ลิงก์แอป</span>
+    </button>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">อัตรา BTS Xtreme Savings และส่วนต่อขยาย (อัปเดต 2568–2569)</h3>
+      <p data-text="rulesBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="scopeHeading">สถานะนโยบาย 20 บาท, MRT สายสีน้ำเงิน และสายสีม่วง/สายสีแดง (2569)</h3>
+      <p data-text="scopeBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="disclaimerHeading">ข้อจำกัดความรับผิดชอบและความเป็นส่วนตัว</h3>
+      <p data-text="disclaimerBody"></p>
+    </section>
+
     <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <button id="update" type="button" data-text="checkUpdate" hidden>ตรวจสอบอัปเดตและติดตั้ง</button>
     <p data-text="browserUpdates"></p>
     <span id="updateStatus" role="status"></span>
     <a id="offline" href="./offline.html" download="th-bts-mrt-pass.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+      <span data-text="download">ดาวน์โหลด HTML ออฟไลน์</span> <small dir="ltr">Ctrl+S · ⌘S</small>
     </a>
     <p data-text="downloadHelp"></p>
     <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <summary data-text="pastTitle">ประวัติเวอร์ชัน</summary>
+      <div class="current-version"><span data-text="pastCurrent">เวอร์ชันปัจจุบัน</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
       <p data-text="pastHint"></p>
       <p id="versionNotice" role="status" hidden></p>
       <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>แสดงทุกเวอร์ชัน</button>
     </details>
     <h3>iPhone / iPad</h3>
     <p data-text="installApple"></p>
     <h3>Android</h3>
     <p data-text="installAndroid"></p>
     <!-- /web:install -->
+
     <footer>
       <p data-text="author"></p>
       <div class="footer-links">
-        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=th-bts-mrt-pass&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">แอปเพิ่มเติมจาก TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=th-bts-mrt-pass&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">แจ้งปัญหา / เสนอแนะ / ขอฟีเจอร์</a>
         <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
       </div>
     </footer>
   </dialog>
-  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">เลิกทำ</button>
+  </div>
 </body>
 </html>

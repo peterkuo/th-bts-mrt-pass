@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "sourceVersion": "calculator-kit-1.0.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "TH-BTS-AMOUNT-001: Exact whole THB integer parser (0..100000 THB), rejecting decimals, commas, grouping spaces, and negatives",
+      "regional": true
+    },
+    "singleFareField": {
+      "kind": "field",
+      "basis": "TH-BTS-FIELD-SINGLEFARE-001: singleFareThb accepts whole integers 17..47 and retracts paygTotalThb on empty, <17, >47, decimal, or negative",
+      "regional": true
+    },
+    "weekdayDaysField": {
+      "kind": "field",
+      "basis": "TH-BTS-FIELD-WEEKDAYS-001: weekdayDays accepts whole integers 0..5 and retracts weeklyCommuteDays on invalid/out-of-range values",
+      "regional": true
+    },
+    "weekendDaysField": {
+      "kind": "field",
+      "basis": "TH-BTS-FIELD-WEEKEND-001: weekendDays accepts whole integers 0..2 (keeping weekday+weekend <= 7) and retracts on invalid values",
+      "regional": true
+    },
+    "extraTripsField": {
+      "kind": "field",
+      "basis": "TH-BTS-FIELD-EXTRA-001: extraTripsPer30d accepts whole integers 0..40 and retracts totalTripsPer30d on invalid values",
+      "regional": true
+    },
+    "paygToPkg15Cliff": {
+      "kind": "boundary",
+      "basis": "TH-BTS-BOUNDARY-PAYG-15-13: Adult 47 THB flips from PAYG (12 trips = 564 THB) to 15-Trip (13 trips = 570 THB)",
+      "regional": true
+    },
+    "pkg15ToPkg25Cliff": {
+      "kind": "boundary",
+      "basis": "TH-BTS-BOUNDARY-15-25-23: Adult 47 THB flips from 15-Trip (22 trips = 899 THB) to 25-Trip (23 trips = 900 THB)",
+      "regional": true
+    },
+    "pkg25ToPkg35Cliff": {
+      "kind": "boundary",
+      "basis": "TH-BTS-BOUNDARY-25-35-32: Adult 47 THB flips from 25-Trip (31 trips = 1182 THB) to 35-Trip (32 trips = 1190 THB)",
+      "regional": true
+    }
+  }
+}

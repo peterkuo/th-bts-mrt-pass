@@ -1,12 +1,12 @@
 {
-  "name": "th-bts-mrt-pass",
-  "short_name": "th-bts-mrt-pass",
-  "lang": "en",
+  "name": "คำนวณแพ็กเกจ BTS Xtreme Savings",
+  "short_name": "BTS Pass TH",
+  "lang": "th",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f3ec",
-  "theme_color": "#f5f3ec",
+  "background_color": "#f5f3ee",
+  "theme_color": "#f5f3ee",
   "icons": [
     {
       "src": "./icons/app-192.png",
