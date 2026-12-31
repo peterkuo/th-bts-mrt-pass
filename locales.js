@@ -136,7 +136,7 @@ const messages = {
     pastUnavailable: 'ไม่สามารถดูประวัติเวอร์ชันขณะออฟไลน์',
     installApple: 'เปิดใน Safari แตะปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”',
     installAndroid: 'เปิดใน Chrome แตะเมนู แล้วเลือก “ติดตั้งแอป” หรือ “เพิ่มลงในหน้าจอหลัก”',
-    author: 'พัฒนาโดย TaiOne · คำนวณในเครื่อง 100% · โอเพนซอร์ส (MIT)',
+    author: "TaiOne ออกเสียงคล้ายกับคำว่าไต้หวัน ถ้าคุณชอบเครื่องมือเล็ก ๆ เหล่านี้ ก็หวังว่าคุณจะชอบไต้หวันมากขึ้นอีกนิดด้วย",
     moreApps: 'แอปเพิ่มเติมจาก TaiOne ↗',
     moreAppsAria: 'ดูแอปเพิ่มเติมจาก TaiOne',
     feedback: 'แจ้งปัญหา / เสนอแนะ / ขอฟีเจอร์'
@@ -278,7 +278,7 @@ const messages = {
     pastUnavailable: 'Version history is unavailable offline.',
     installApple: 'Open in Safari, tap Share, then choose “Add to Home Screen”.',
     installAndroid: 'Open in Chrome, open the menu, then choose “Install app” or “Add to Home screen”.',
-    author: 'Built by TaiOne · 100% local calculator · Open source (MIT)',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
     moreApps: 'More apps by TaiOne ↗',
     moreAppsAria: 'Explore more apps by TaiOne',
     feedback: 'Report issue / suggestion / wish'
