@@ -1035,7 +1035,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" hidden data-text="undo">เลิกทำ</button>
   </div>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 const messages = {
@@ -1135,7 +1135,7 @@ const messages = {
     disclaimerShort: 'ใช้ประมาณการเฉพาะ BTS สายสีเขียวหลัก 26 สถานี (ไม่รวมส่วนต่อขยายที่ปรับเป็น 17–45 บาทตั้งแต่ 1 พ.ย. 2568) และแยกจาก MRT สายสีน้ำเงิน/ม่วง/สายสีแดง',
 
     rulesHeading: 'อัตรา BTS Xtreme Savings (1 เม.ย. 2569 – 31 มี.ค. 2570) และส่วนต่อขยาย',
-    rulesBody: 'BTS สายสีเขียวหลัก 26 สถานี (หมอชิต–อ่อนนุช และ สนามกีฬาแห่งชาติ–วงเวียนใหญ่): ค่าโดยสารเที่ยวเดียว 17, 25, 28, 32, 35, 40, 43, 47 บาท แอปนี้คำนวณแพ็กเกจ Xtreme Savings 30 วันแบบระยะไกล (Long-Journey รอบ 1 เม.ย. 2569 – 31 มี.ค. 2570) — บุคคลทั่วไป: 15 เที่ยว = 570 บาท (38 บาท/เที่ยว), 25 เที่ยว = 900 บาท (36), 35 เที่ยว = 1,190 บาท (34); นักเรียน/นักศึกษา: 15 เที่ยว = 465 บาท (31), 25 เที่ยว = 725 บาท (29), 35 เที่ยว = 945 บาท (27) (หมายเหตุ: BTS มีแพ็กเกจระยะสั้น ≤4 สถานีแยกต่างหากที่ 405 / 650 / 875 บาท) ตั้งแต่ 1 พ.ย. 2568 กทม. ยกเลิกอัตราส่วนต่อขยายเหมา 15 บาท เปลี่ยนเป็นคิดตามระยะทาง 17–45 บาท (รวมสายหลักสูงสุด 65 บาท ทั่วไป / 49 บาท นักเรียน; ส่วนเพิ่มโปรโมชัน 5+ สถานีสำหรับผู้ถือ Xtreme Savings สูงสุด 25 บาท ทั่วไป / 17 บาท นักเรียน)',
+    rulesBody: 'BTS สายสีเขียวหลัก 26 สถานี (หมอชิต–อ่อนนุช และ สนามกีฬาแห่งชาติ–วงเวียนใหญ่): ค่าโดยสารเที่ยวเดียว 17, 25, 28, 32, 35, 40, 43, 47 บาท แอปนี้คำนวณแพ็กเกจ Xtreme Savings 30 วันแบบระยะไกล (Long-Journey รอบ 1 เม.ย. 2569 – 31 มี.ค. 2570) — บุคคลทั่วไป: 15 เที่ยว = 570 บาท (38 บาท/เที่ยว), 25 เที่ยว = 900 บาท (36), 35 เที่ยว = 1,190 บาท (34); นักเรียน/นักศึกษา: 15 เที่ยว = 465 บาท (31), 25 เที่ยว = 725 บาท (29), 35 เที่ยว = 945 บาท (27) (หมายเหตุ: BTS มีแพ็กเกจระยะสั้น ≤4 สถานีแยกต่างหากที่ 405 / 650 / 875 บาท) ตั้งแต่ 1 พ.ย. 2568 กทม. ยกเลิกอัตราส่วนต่อขยายเหมา 15 บาท เปลี่ยนเป็นคิดตามระยะทาง 17–45 บาท โดยภายใต้เงื่อนไขแพ็กเกจ Xtreme Savings มีส่วนเพิ่มส่วนต่อขยาย 17–25 บาท ทั่วไป / 12–17 บาท นักเรียน และเพดานรวมสายหลัก+ส่วนต่อขยายตามเงื่อนไขแพ็กเกจสูงสุด 65 บาท ทั่วไป / 49 บาท นักเรียน (ไม่ใช้เป็นเพดานทั่วไปของการเดินทางด้วยเงินเติมบัตรนักเรียนแบบปกติทุกเส้นทาง)',
     scopeHeading: 'สถานะนโยบาย 20 บาท, MRT สายสีน้ำเงิน และเงื่อนไขปี 2570',
     scopeBody: 'นโยบายรถไฟฟ้า 20 บาทตลอดสายเดิม (สายสีม่วงและสายสีแดง) สิ้นสุดช่วงทดลองและเปลี่ยนเป็นบัตรเหมาจ่ายรายวัน 40 บาท/วัน สำหรับบุคคลทั่วไป (30 บาท/วัน นักเรียน) ผ่านบัตร EMV Contactless ตั้งแต่ 1 ธ.ค. 2568 (ขยายถึง 31 ธ.ค. 2570) ส่วน MRT สายสีน้ำเงินปรับอัตราตามดัชนี CPI เป็น 17–44 บาทตั้งแต่ 3 ก.ค. 2569 ทั้งนี้ ครม. เห็นชอบกรอบเพดานค่าโดยสารข้ามสาย 17–45 บาท/เที่ยว สำหรับคนไทยที่ลงทะเบียนผ่านแอปเป๋าตัง เริ่ม 1 ม.ค. 2570 (ไม่ครอบคลุมชาวต่างชาติ) โดยตามประกาศรัฐบาล (thaigov.go.th/th/news/171786) ตั้งแต่ 1 ม.ค. 2570 สิทธิ์เหมาจ่ายรายวัน 40 บาทสายสีแดง/ม่วง และเพดานข้ามสาย 17–45 บาทไม่สามารถใช้ร่วมกันได้ (ต้องเลือกใช้อย่างใดอย่างหนึ่ง)',
     disclaimerHeading: 'ข้อจำกัดความรับผิดชอบและความเป็นส่วนตัว',
@@ -1277,7 +1277,7 @@ const messages = {
     disclaimerShort: 'Indicative comparison for BTS Green Line Core 26 stations only. Excludes BMA extension surcharges (distance-based THB 17–45 since 2025-11-01) and separate MRT/Red Line fares.',
 
     rulesHeading: 'Official BTS Xtreme Savings (2026-04-01 to 2027-03-31) & Extensions',
-    rulesBody: 'BTS Green Line Core 26 stations (Mo Chit–On Nut & National Stadium–Wongwian Yai): single-journey fares are THB 17, 25, 28, 32, 35, 40, 43, 47. This calculator models the Long-Journey Xtreme Savings 30-day trip packages (promo period 2026-04-01 to 2027-03-31) — Adult: 15 trips = THB 570 (38/trip), 25 trips = THB 900 (36/trip), 35 trips = THB 1,190 (34/trip); Student: 15 trips = THB 465 (31/trip), 25 trips = THB 725 (29/trip), 35 trips = THB 945 (27/trip). (BTS also sells separate Short-Journey <=4 stations packages at THB 405 / 650 / 875.) Effective 2025-11-01, BMA abolished the old THB 15 flat extension rate and introduced distance-based extension fares (THB 17–45; combined Core+Extension cap THB 65 Adult / THB 49 Student; promotional 5+ ext station add-on with Xtreme Savings capped at THB 25 Adult / THB 17 Student).',
+    rulesBody: 'BTS Green Line Core 26 stations (Mo Chit–On Nut & National Stadium–Wongwian Yai): single-journey fares are THB 17, 25, 28, 32, 35, 40, 43, 47. This calculator models the Long-Journey Xtreme Savings 30-day trip packages (promo period 2026-04-01 to 2027-03-31) — Adult: 15 trips = THB 570 (38/trip), 25 trips = THB 900 (36/trip), 35 trips = THB 1,190 (34/trip); Student: 15 trips = THB 465 (31/trip), 25 trips = THB 725 (29/trip), 35 trips = THB 945 (27/trip). (BTS also sells separate Short-Journey <=4 stations packages at THB 405 / 650 / 875.) Effective 2025-11-01, BMA abolished the old THB 15 flat extension rate and introduced distance-based extension fares (THB 17–45). Under Xtreme Savings package terms, package holders entering extensions pay an additional THB 17–25 Adult / THB 12–17 Student with combined package limits of THB 65 Adult / THB 49 Student (package-specific terms; not a universal cap for all ordinary Student Rabbit stored-value journeys).',
     scopeHeading: 'MRT Blue Line & 2026–2027 Policy Status (40 THB vs 17–45 THB Cap)',
     scopeBody: 'Thailand’s original THB 20 flat-fare pilot on the MRT Purple Line and SRT Red Line ended and transitioned from 2025-12-01 to a THB 40/day Adult (THB 30/day Student) EMV contactless daily cap across Purple + Red lines (extended through 2027-12-31). MRT Blue Line fares were revised downward under CPI indexing to THB 17–44 effective 2026-07-03 (metro.bemplc.co.th). Starting 2027-01-01, the Thai Cabinet approved a multi-line THB 17–45 per-trip cap for registered Thai nationals via Paotang (foreign nationals pay standard distance fares); per thaigov.go.th/th/news/171786, the THB 40 Red/Purple daily cap and the THB 17–45 cross-line cap are mutually exclusive (commuters must choose one).',
     disclaimerHeading: 'Disclaimer & Privacy',
@@ -7264,12 +7264,12 @@ function mountCalculatorWorkbench(config) {
     "effectiveTo": "2026-12-31",
     "reviewDue": "2027-01-01",
     "authority": "BTS Skytrain (BTSC) / Bangkok Metropolitan Administration (BMA) & MRTA (BEM)",
-    "officialUrl": "https://btsapp1.bts.co.th/website/XtremeSavings/index.html",
-    "checkedAt": "2026-12-30",
+    "officialUrl": "https://www.bts.co.th/eng/xtremesavings/index.html",
+    "checkedAt": "2027-01-01",
     "timeZone": "Asia/Bangkok",
     "sources": [
-      "BTS Skytrain Xtreme Savings 30-day Long-Journey trip packages (promo period 2026-04-01 to 2027-03-31) for BTS Green Line Core 26 stations (Mo Chit N8–On Nut E9 & National Stadium W1–Wongwian Yai S8): Adult 15 trips = 570 THB (38/trip), 25 trips = 900 THB (36/trip), 35 trips = 1,190 THB (34/trip); Student 15 trips = 465 THB (31/trip), 25 trips = 725 THB (29/trip), 35 trips = 945 THB (27/trip). BTS also sells Short-Journey (<=4 stations) packages at 405 / 650 / 875 THB (https://btsapp1.bts.co.th/website/XtremeSavings/index.html).",
-      "BTS Green Line Core single-journey fares: 17 / 25 / 28 / 32 / 35 / 40 / 43 / 47 THB (1 to 8+ stations, core cap 47 THB). Effective 2025-11-01, BMA replaced the old 15 THB flat extension rate with distance-based extension fares (17–45 THB; combined Core+Extension max cap 65 THB Adult / 49 THB Student; promotional Xtreme Savings extension surcharge capped at 25 THB Adult / 17 THB Student for 5+ extension stations) (https://www.bts.co.th/eng/routemap.html).",
+      "BTS Skytrain Xtreme Savings 30-day Long-Journey trip packages (promo period 2026-04-01 to 2027-03-31) for BTS Green Line Core 26 stations (Mo Chit N8–On Nut E9 & National Stadium W1–Wongwian Yai S8): Adult 15 trips = 570 THB (38/trip), 25 trips = 900 THB (36/trip), 35 trips = 1,190 THB (34/trip); Student 15 trips = 465 THB (31/trip), 25 trips = 725 THB (29/trip), 35 trips = 945 THB (27/trip). BTS also sells Short-Journey (<=4 stations) packages at 405 / 650 / 875 THB (https://www.bts.co.th/eng/xtremesavings/index.html).",
+      "BTS Green Line Core single-journey fares: 17 / 25 / 28 / 32 / 35 / 40 / 43 / 47 THB (1 to 8+ stations, core cap 47 THB). Effective 2025-11-01, BMA replaced the old 15 THB flat extension rate with distance-based extension fares (17–45 THB; under Xtreme Savings package terms, the combined Core+Extension cap is 65 THB Adult / 49 THB Student and the extension surcharge is 17–25 THB Adult / 12–17 THB Student — these package limits do not apply universally to all ordinary Student Rabbit stored-value journeys) (https://www.bts.co.th/files/uploads/tickets/pdf/fare_matrix_Eff.1Nov25_SJC.pdf#page=1).",
       "MRT & Red Line 2025–2027 policy status (mrta.co.th, metro.bemplc.co.th & thaigov.go.th/th/news/171786): The original 20 THB flat-fare pilot on MRT Purple Line & SRT Red Line transitioned from 2025-12-01 to a 40 THB/day Adult (30 THB/day Student) EMV contactless daily cap (extended through 2027-12-31). MRT Blue Line fares were revised to 17–44 THB effective 2026-07-03. Starting 2027-01-01, the Thai Cabinet approved a multi-line 17–45 THB per-trip cap for registered Thai nationals via Paotang (excludes foreign nationals); per thaigov.go.th/th/news/171786, the 40 THB Red/Purple daily cap and the 17–45 THB cross-line cap are mutually exclusive (choose one)."
     ],
     "exclusions": [
@@ -8096,7 +8096,12 @@ function mountCalculatorWorkbench(config) {
       "TH-BTS-14-EXACT-TIE-STUDENT-15TRIPS-31THB",
       "TH-BTS-15-EXACT-TIE-PKG-VS-PKG-STUDENT-30TRIPS-44THB",
       "TH-BTS-16-ZERO-TRIPS-BOUNDARY",
-      "TH-BTS-17-MAX-BOUNDARY-7DAYS-40EXTRA"
+      "TH-BTS-17-MAX-BOUNDARY-7DAYS-40EXTRA",
+      "TH-BTS-18-LAWSPEC-CASE1-ADULT-10TRIPS-17THB",
+      "TH-BTS-19-LAWSPEC-CASE2-ADULT-14TRIPS-47THB",
+      "TH-BTS-20-LAWSPEC-CASE3-ADULT-24TRIPS-43THB",
+      "TH-BTS-21-LAWSPEC-CASE4-ADULT-34TRIPS-40THB",
+      "TH-BTS-22-LAWSPEC-CASE5-STUDENT-40TRIPS-47THB"
     ]
   },
   "acceptance": {
@@ -8447,9 +8452,28 @@ function computeBtsPass(input = {}, options = {}) {
     }
   }
 
-  const hasExplicitDateOrClock = src.evaluationDate !== undefined || options.evaluationDate !== undefined || options.now !== undefined;
+  const hasInputDate = src.evaluationDate !== undefined;
+  const hasOptionsDate = options.evaluationDate !== undefined;
+  let resolvedEvaluationDate;
+  if (hasInputDate || hasOptionsDate) {
+    const dateCheck = CK.resolveEvaluationDateStrict(src.evaluationDate, options.evaluationDate, ACTIVE_RULESET.from);
+    if (!dateCheck.ok) {
+      return {
+        ok: false,
+        status: 'invalid',
+        errorField: 'evaluationDate',
+        reason: dateCheck.reason,
+        actionsAllowed: false,
+        snapshot: null
+      };
+    }
+    resolvedEvaluationDate = dateCheck.date;
+  } else {
+    resolvedEvaluationDate = options.now !== undefined ? undefined : ACTIVE_RULESET.from;
+  }
+
   return evaluateRuntimeWithDrafts(runtimePatch, {}, {
-    evaluationDate: src.evaluationDate ?? options.evaluationDate ?? (hasExplicitDateOrClock ? undefined : ACTIVE_RULESET.from),
+    evaluationDate: resolvedEvaluationDate,
     now: options.now
   });
 }

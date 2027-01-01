@@ -560,6 +560,165 @@
         "Max bounds (5 wd + 2 we = 7 d/wk, 40 extra) = 100 trips/30d.",
         "35-Trip (1,190 + 65*47 = 4,245 THB) beats 25-Trip (4,425 THB) by 180 THB and PAYG (4,700 THB) by 455 THB."
       ]
+    },
+    {
+      "id": "TH-BTS-18-LAWSPEC-CASE1-ADULT-10TRIPS-17THB",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-bts-2026",
+      "sourceRefs": [
+        "LAW-SPEC-S4-Case1-Adult-10Trips-17THB"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "singleFareThb": "17",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "10"
+      },
+      "expected": {
+        "totalTripsPer30d": "10",
+        "paygTotalThb": "170",
+        "pkg15TotalThb": "570",
+        "pkg25TotalThb": "900",
+        "pkg35TotalThb": "1190",
+        "cheapestOptionCode": "0",
+        "bestCostThb": "170",
+        "secondBestCostThb": "570",
+        "savingsVsNextBestThb": "400",
+        "savingsVsPaygThb": "0",
+        "breakEven15Trips": "-1",
+        "breakEven35Trips": "-1"
+      },
+      "derivation": [
+        "LAW-SPEC Section 4 Case 1: 5 return workdays = 10 trips at 17 THB -> PAYG 170 / 570 / 900 / 1,190 THB. PAYG wins; break-even unreachable (-1)."
+      ]
+    },
+    {
+      "id": "TH-BTS-19-LAWSPEC-CASE2-ADULT-14TRIPS-47THB",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-bts-2026",
+      "sourceRefs": [
+        "LAW-SPEC-S4-Case2-Adult-14Trips-47THB"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "singleFareThb": "47",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "14"
+      },
+      "expected": {
+        "totalTripsPer30d": "14",
+        "paygTotalThb": "658",
+        "pkg15TotalThb": "570",
+        "pkg25TotalThb": "900",
+        "pkg35TotalThb": "1190",
+        "cheapestOptionCode": "1",
+        "bestCostThb": "570",
+        "secondBestCostThb": "658",
+        "savingsVsNextBestThb": "88",
+        "savingsVsPaygThb": "88",
+        "breakEven15Trips": "13",
+        "breakEven35Trips": "26"
+      },
+      "derivation": [
+        "LAW-SPEC Section 4 Case 2: 7 return workdays = 14 trips at 47 THB -> PAYG 658 / 570 / 900 / 1,190 THB. Long 15 wins and saves 88 THB."
+      ]
+    },
+    {
+      "id": "TH-BTS-20-LAWSPEC-CASE3-ADULT-24TRIPS-43THB",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-bts-2026",
+      "sourceRefs": [
+        "LAW-SPEC-S4-Case3-Adult-24Trips-43THB"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "singleFareThb": "43",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "24"
+      },
+      "expected": {
+        "totalTripsPer30d": "24",
+        "paygTotalThb": "1032",
+        "pkg15TotalThb": "957",
+        "pkg25TotalThb": "900",
+        "pkg35TotalThb": "1190",
+        "cheapestOptionCode": "2",
+        "bestCostThb": "900",
+        "secondBestCostThb": "957",
+        "savingsVsNextBestThb": "57",
+        "savingsVsPaygThb": "132"
+      },
+      "derivation": [
+        "LAW-SPEC Section 4 Case 3: 12 return workdays = 24 trips at 43 THB -> PAYG 1,032 / 957 / 900 / 1,190 THB. Long 25 wins and saves 132 THB vs PAYG."
+      ]
+    },
+    {
+      "id": "TH-BTS-21-LAWSPEC-CASE4-ADULT-34TRIPS-40THB",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-bts-2026",
+      "sourceRefs": [
+        "LAW-SPEC-S4-Case4-Adult-34Trips-40THB"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "singleFareThb": "40",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "34"
+      },
+      "expected": {
+        "totalTripsPer30d": "34",
+        "paygTotalThb": "1360",
+        "pkg15TotalThb": "1330",
+        "pkg25TotalThb": "1260",
+        "pkg35TotalThb": "1190",
+        "cheapestOptionCode": "3",
+        "bestCostThb": "1190",
+        "secondBestCostThb": "1260",
+        "savingsVsNextBestThb": "70",
+        "savingsVsPaygThb": "170"
+      },
+      "derivation": [
+        "LAW-SPEC Section 4 Case 4: 17 return workdays = 34 trips at 40 THB -> PAYG 1,360 / 1,330 / 1,260 / 1,190 THB. Long 35 wins and saves 170 THB vs PAYG."
+      ]
+    },
+    {
+      "id": "TH-BTS-22-LAWSPEC-CASE5-STUDENT-40TRIPS-47THB",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-bts-2026",
+      "sourceRefs": [
+        "LAW-SPEC-S4-Case5-Student-40Trips-47THB"
+      ],
+      "input": {
+        "fareTier": "student",
+        "singleFareThb": "47",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "40"
+      },
+      "expected": {
+        "totalTripsPer30d": "40",
+        "paygTotalThb": "1880",
+        "pkg15TotalThb": "1640",
+        "pkg25TotalThb": "1430",
+        "pkg35TotalThb": "1180",
+        "cheapestOptionCode": "3",
+        "bestCostThb": "1180",
+        "secondBestCostThb": "1430",
+        "savingsVsNextBestThb": "250",
+        "savingsVsPaygThb": "700"
+      },
+      "derivation": [
+        "LAW-SPEC Section 4 Case 5: 20 return workdays = 40 trips at 47 THB (Student) -> PAYG 1,880 / 1,640 / 1,430 / 1,180 THB. Long 35 saves 700 THB vs PAYG."
+      ]
     }
   ],
   "r230Probes": {

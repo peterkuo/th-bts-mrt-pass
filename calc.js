@@ -328,9 +328,28 @@ function computeBtsPass(input = {}, options = {}) {
     }
   }
 
-  const hasExplicitDateOrClock = src.evaluationDate !== undefined || options.evaluationDate !== undefined || options.now !== undefined;
+  const hasInputDate = src.evaluationDate !== undefined;
+  const hasOptionsDate = options.evaluationDate !== undefined;
+  let resolvedEvaluationDate;
+  if (hasInputDate || hasOptionsDate) {
+    const dateCheck = CK.resolveEvaluationDateStrict(src.evaluationDate, options.evaluationDate, ACTIVE_RULESET.from);
+    if (!dateCheck.ok) {
+      return {
+        ok: false,
+        status: 'invalid',
+        errorField: 'evaluationDate',
+        reason: dateCheck.reason,
+        actionsAllowed: false,
+        snapshot: null
+      };
+    }
+    resolvedEvaluationDate = dateCheck.date;
+  } else {
+    resolvedEvaluationDate = options.now !== undefined ? undefined : ACTIVE_RULESET.from;
+  }
+
   return evaluateRuntimeWithDrafts(runtimePatch, {}, {
-    evaluationDate: src.evaluationDate ?? options.evaluationDate ?? (hasExplicitDateOrClock ? undefined : ACTIVE_RULESET.from),
+    evaluationDate: resolvedEvaluationDate,
     now: options.now
   });
 }

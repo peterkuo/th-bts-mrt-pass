@@ -1,10 +1,11 @@
 # Handoff (`th-bts-mrt-pass`)
 
 - **App**: `th-bts-mrt-pass` — Bangkok BTS Xtreme Savings Long-Journey 15/25/35-Trip Packages vs. Pay-As-You-Go Calculator (`TH`)
-- **Version**: `v001 · Beta`
+- **Version**: `v003 · Beta`
 - **Class / Region**: `(A)`-class (`data-region="TH"`, `TH-10`, `Asia/Bangkok`, `THB`, UI `[th, en]`, 18-language `tools/directory-names.json`)
-- **Test Profile**: [tools/test-profile.json](../tools/test-profile.json) (`status: "confirmed"`, `checkedVersion: "v001"`)
-- **Publish Status**: Codex Round-2 audited (`97/100 PASS: 0 P0 / 0 P1`, 17/17 Oracles + 192 fields), committed locally on `main`, registered in Local `catalog.mjs`, and unlocked for standing GH Publisher (`GH 發布員`).
+- **Test Profile**: [tools/test-profile.json](../tools/test-profile.json) (`status: "confirmed"`, `checkedVersion: "v003"`)
+- **Law Spec**: [docs/LAW-SPEC.md](./LAW-SPEC.md) (`R0-VERIFIED`, Checked At `2027-01-01`, `reviewDue: "2027-01-01"`)
+- **Publish Status**: Published on `origin/main` (`v003` T3-LOW statutory remediation + `R0-VERIFIED` promotion).
 
 ## Verified Official 2026 Tariff Sources
 
@@ -27,4 +28,8 @@
 - **P1-01**: Added unreachable break-even guard (`> allowance` returns `-1` in descriptor, renders localized `"None (> 15)"` / `"ไม่คุ้มทุน (> 15)"` and `"None (> 35)"` / `"ไม่คุ้มทุน (> 35)"`).
 - **P1-02**: Neutral dynamic tie-state insight copy naming `{winner}` and `{next}` at `{cost}` (never hardcoding PAYG), backed by package-vs-package tie Oracle (`TH-BTS-15-EXACT-TIE-PKG-VS-PKG-STUDENT-30TRIPS-44THB`).
 - **P2-01 & P2-02**: Disclosed Short-Journey (≤4 stations, `405/650/875 THB`) exclusion and `2027-01-01` mutually exclusive 40 THB vs 17–45 THB rule (`thaigov.go.th/th/news/171786`).
-- 17 independent hand-calculated Oracles + 8 R230 probes.
+- 22 independent hand-calculated Oracles (incl. all 5 LAW-SPEC §4 spot checks) + 8 R230 probes.
+- **2027-01-01 T3-LOW Statutory Remediation (`v003`)**:
+  - Enforced `CK.resolveEvaluationDateStrict` in `calc.js` `computeBtsPass` so conflicting explicit `input.evaluationDate` vs `options.evaluationDate` reject cleanly with `ok: false, actionsAllowed: false, reason: 'conflicting-evaluation-dates'`.
+  - Clarified in `locales.js` (`th`/`en`) and `descriptor.json` that the `65 THB Adult / 49 THB Student` combined Core+Extension cap applies specifically under Xtreme Savings package terms (not universally to all Student Rabbit stored-value journeys).
+  - Aligned `LAW_META.officialUrl` to S1 (`https://www.bts.co.th/eng/xtremesavings/index.html`) and promoted `docs/LAW-SPEC.md` to `R0-VERIFIED`.

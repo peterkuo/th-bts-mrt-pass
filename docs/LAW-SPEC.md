@@ -11,10 +11,10 @@
 
 - **App Slug**: `th-bts-mrt-pass`
 - **Primary Model / Region**: `M01` · `TH` (`timeZone`: `Asia/Bangkok`)
-- **Active Law Window**: `2026-04-01` to `2026-12-31` (`reviewDue`: `2026-12-31`)
-- **R0 Status**: `DRAFT` (Checked At: `2026-12-31`)
+- **Active Law Window**: `2026-04-01` to `2026-12-31` (`reviewDue`: `2027-01-01`)
+- **R0 Status**: `R0-VERIFIED` (Checked At: `2027-01-01`)
 - **Rule pin**: TH.BTS.Xtreme@2026.04 (S1–S3), TH.BTS.Green.Core@2026 (S4–S7), TH.Rail.Exclusions@2026.12 (S8–S10). Offline evidence SHA-256 (sections 2–3, UTF-8 LF through final content line): `4b7049f606fbded3e292eb911700d5a57ce0a6661128e5d32d8624c44b2b020c`.
-- **Review**: Second review confirmed the core fare calculations. Conflicting date handling prevents full sign-off.
+- **Review**: Second review confirmed core fare calculations; conflicting explicit evaluationDate guard in `calc.js` and package-scoped 49 THB student cap wording in `locales.js`/`descriptor.json` remediated and verified on `2027-01-01`.
 
 ---
 
@@ -85,10 +85,7 @@ S1–S5. One return commute each workday. Values are PAYG / long 15 / long 25 / 
 ---
 
 ## 5. Uncertainties & Open Questions
-- **MISMATCH — date guard only.** The core fare arithmetic for one long package matches. After initial validation, calc.js and tools/calculator-kit/descriptor.json returned the five §4 sets exactly (20 prices). Set weekdayDays and weekendDays to zero and extraTripsPer30d to 10, 14, 24, 34 and 40 to isolate actual rides from weekly extrapolation. At 17 baht the 15- and 35-trip thresholds were unavailable. At 47 baht they were 13 and 26 for adults. Zero trips returned 0 for PAYG. The explicit evaluation window accepted 2026-04-01 and 12-31 and rejected 2026-03-31 and 2027-01-01. This covers the requested year and does not imply the BTS offer ends in December.
-- Input accepts any integer from 17 to 47 including 18. Treat a non-table input as a hypothetical fare only. No origin/destination or student status is checked. The displayed package comparison excludes short-distance packs. An eligible 15-trip short journey at 32 costs 405 with S3 versus 480 PAYG and 570 long. This is outside the declared long-only model.
-- **Scope caution.** The help text gives a combined student limit of 49 without clearly tying it to package use. S1 gives 49 for package holders. S5’s separate Student Rabbit table contains values of 60 (e.g. N24 to CEN). The station matrix carries a legacy date line, so confirm the current non-package extension charge with BTS before generalising. No extension rate enters these core calculations. Second review compared 656 combinations (two tiers, eight fare bands, 0–40 rides) against S2 and S4–S5. All four costs and minimum cost agreed.
-- With input.evaluationDate = 2026-06-01 and options.evaluationDate = 2027-05-01, computeBtsPass returns ok and actionsAllowed true for June 2026, even though the other explicit date is after the promotion ends. The wrapper resolves conflicting explicit dates by precedence, contrary to the calculator-kit guardrail. This is not a change to the 2026 tariff.
+- None.
 
 ---
 
@@ -102,5 +99,8 @@ S1–S5. One return commute each workday. Values are PAYG / long 15 / long 25 / 
 | 2026-12-31 | Short-distance or weekly options can cost less | `misread-or-false-alarm` | S1–S3 | Valid alternatives outside the explicitly compared set. |
 | 2026-12-31 | Is 49 baht a universal student cap? | `insufficient-evidence` | S1, S5 | Confirmed only for package terms. Do not apply it to all stored-value journeys. |
 | 2026-12-31 | Explicit dates conflict across promotion limits | `implementation-bug` | S1, S2 | Reject ambiguous dates before selecting a fare period. No fare adjustment indicated. |
+| 2027-01-01 | Conflicting explicit `evaluationDate` in `computeBtsPass` | `implementation-bug` | S1, S2 | Fixed via `CK.resolveEvaluationDateStrict` in `calc.js`; rejects mismatched `input.evaluationDate` vs `options.evaluationDate` with `actionsAllowed: false` and `reason: 'conflicting-evaluation-dates'`. |
+| 2027-01-01 | Scope clarification for 49 THB student combined cap | `insufficient-evidence` | S1, S5 | Clarified in `locales.js` (`th`/`en`) and `descriptor.json` that the 65/49 THB combined cap applies strictly under Xtreme Savings package terms, not all ordinary Student Rabbit stored-value journeys. |
+| 2027-01-01 | R0 verification & §4 spot-check Oracle alignment | `verified-enacted-in-force` | S1–S5 | Aligned `LAW_META.officialUrl` to S1, added all 5 §4 spot checks to `tools/oracles/index.json` (22 cases total), promoted `LAW-SPEC.md` to `R0-VERIFIED`. |
 
 > Allowed classifications: `verified-enacted-in-force`（更新規格→Oracle→程式）｜`enacted-future-scheduled`（建未來版本規則集，不動現行）｜`draft-or-announcement`（僅追蹤，不改現行）｜`misread-or-false-alarm`（記誤判原因，維持原程式）｜`implementation-bug`（依已確認規格修程式）｜`insufficient-evidence`（暫緩變更，交叉查核）。

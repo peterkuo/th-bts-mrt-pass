@@ -145,12 +145,44 @@ test('LAW_META statutory metadata and reviewDue boundary in Asia/Bangkok', () =>
   assert.equal(LAW_META.effectiveTo, '2026-12-31');
   assert.equal(LAW_META.reviewDue, '2027-01-01');
   assert.equal(LAW_META.timeZone, 'Asia/Bangkok');
-  assert.equal(LAW_META.officialUrl, 'https://btsapp1.bts.co.th/website/XtremeSavings/index.html');
+  assert.equal(LAW_META.officialUrl, 'https://www.bts.co.th/eng/xtremesavings/index.html');
 
   const dueDayBkk = new Date('2027-01-01T00:00:00+07:00');
   assert.equal(isLawReviewDue(new Date(+dueDayBkk - 1)), false);
   assert.equal(isLawReviewDue(dueDayBkk), true);
   assert.equal(isLawReviewDue(new Date(+dueDayBkk + 86400000)), true);
+
+  // Conflicting explicit evaluationDate guardrail (LAW-SPEC §5 remediation)
+  const conflict = computeBtsPass(
+    { fareTier: 'adult', singleFareThb: '47', weekdayDays: '4', weekendDays: '0', extraTripsPer30d: '2', evaluationDate: '2026-06-01' },
+    { evaluationDate: '2027-05-01' }
+  );
+  assert.equal(conflict.ok, false);
+  assert.equal(conflict.actionsAllowed, false);
+  assert.equal(conflict.status, 'invalid');
+  assert.equal(conflict.reason, 'conflicting-evaluation-dates');
+  assert.equal(conflict.snapshot, null);
+
+  // Matching explicit evaluationDates succeed cleanly
+  const sameDate = computeBtsPass(
+    { fareTier: 'adult', singleFareThb: '47', weekdayDays: '4', weekendDays: '0', extraTripsPer30d: '2', evaluationDate: '2026-06-01' },
+    { evaluationDate: '2026-06-01' }
+  );
+  assert.equal(sameDate.ok, true);
+  assert.equal(sameDate.actionsAllowed, true);
+  assert.equal(sameDate.bestCostThb, 1237);
+
+  // Explicit window bounds: before 2026-04-01 and on/after 2027-01-01 are notApplicable
+  for (const outDate of ['2026-03-31', '2027-01-01']) {
+    const outRes = computeBtsPass({ fareTier: 'adult', singleFareThb: '47', weekdayDays: '4', weekendDays: '0', extraTripsPer30d: '2', evaluationDate: outDate });
+    assert.equal(outRes.ok, false);
+    assert.equal(outRes.actionsAllowed, false);
+    assert.equal(outRes.status, 'notApplicable');
+  }
+  const badDate = computeBtsPass({ fareTier: 'adult', singleFareThb: '47', weekdayDays: '4', weekendDays: '0', extraTripsPer30d: '2', evaluationDate: 'not-a-date' });
+  assert.equal(badDate.ok, false);
+  assert.equal(badDate.actionsAllowed, false);
+  assert.equal(badDate.status, 'invalid');
 });
 
 test('one portable file with same version and full license', () => {
